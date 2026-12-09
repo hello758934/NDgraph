@@ -5,6 +5,16 @@ Free and open source · MIT licensed · Made by Carlos (2026)
 
 > **Latest release: v0.61.** Both a compiled `.tns` ZIP and a source ZIP are available. Most users should download the compiled version and transfer the included `.tns` file; no compiling is required. The source ZIP is available for developers or anyone who wants to build or modify NDgraph. Calculator compatibility may vary; the v0.61 build has been verified on hardware.
 
+## What's new in v0.61
+
+- Plot Cartesian points with `point(x,y)`.
+- Search intersections between graph slots with `inter(a,b)` and numbered requests such as `3inter(1,2)`.
+- Use `ainter()` for all detected intersections and `winter()` for visible-window intersections.
+- Combine numbered and visible-window searches, for example `3winter(1,2)`.
+- Search explicit, implicit, parametric, and complex-plane graphs. Press **Tab** to display intersection results.
+
+Intersection searches are numerical and may miss solutions; infinite intersections cannot always be detected.
+
 ## What can NDgraph do?
 
 | Real mode | Imaginary (complex-plane) mode |
@@ -38,6 +48,8 @@ Press the calculator's **Catalog (open-book)** key to switch between the graph a
 ## Method 2: Build v0.61 from Source (Optional)
 
 > **Note:** This method is optional. The compiled v0.61 ZIP in Method 1 is ready to transfer to your calculator. Use this method only if you want to build NDgraph from source or modify the project.
+>
+> **Source ZIP:** Use the separate v0.61 source ZIP linked below. The repository's `Code → Download ZIP` archive is an older source snapshot and is not the v0.61 source package.
 
 
 ### 1. What you'll need
@@ -101,7 +113,7 @@ And you're done!
 | Key | Action |
 | --- | --- |
 | **Catalog (book)** | Switch between Graph and Functions |
-| **Tab** | Switch Real / Imaginary |
+| **Tab** | Display intersection results (v0.61) |
 | **Enter** | Edit or confirm a graph |
 | **H** | Open / close Help |
 | **T** | Trace a graph |
@@ -128,7 +140,7 @@ See [USAGE.md](USAGE.md) for more controls, examples, and limitations.
 
 **License:** [MIT License](LICENSE)
 
-**Status:** Experimental. The latest release (v0.61) includes both a compiled `.tns` ZIP and a source ZIP. The compiled v0.61 build has been verified on hardware, but compatibility on every calculator OS/setup has not been independently verified. Older compiled downloads for v0.1, v0.2, v0.31, and v0.41 remain available. Some graphing and function-detection results are numerical approximations.
+**Status:** Experimental. The latest release (v0.61) includes both a compiled `.tns` ZIP and a separate source ZIP. The compiled build has been verified on hardware, but compatibility on every calculator OS/setup has not been independently verified. Older compiled downloads for v0.1, v0.2, v0.31, and v0.41 remain available. Important: the repository's current `main` branch and `Release_6.1` tag still contain an older source snapshot (including v0.31 interface labels); use the linked v0.61 source ZIP when building the latest release. Some graphing and function-detection results are numerical approximations.
 
 **Third-party software:** See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for Ndless and nSDL licensing information.
 
