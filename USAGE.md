@@ -1,179 +1,138 @@
-# NDgraph v0.31 — Graph Explorer (experimental Ndless native project)
+# NDgraph v0.61 — Graph Explorer
 
-**Target:** TI-Nspire CX II CAS with Ndless. **Not** an ordinary TI-Nspire
-Lua document. This package is **source code**, not a precompiled `NDgraph.tns`.
-Build it with TNS Tool Portable (Windows) to obtain the actual native `.tns`.
-Do not rename this ZIP to `.tns` or transfer source files to the calculator.
+**Target:** TI-Nspire CX II CAS with Ndless. NDgraph is a native Ndless application, not an ordinary TI-Nspire Lua document.
 
-## Windows / TNS Tool Portable
+**Latest release:** v0.61 — The Intersection Update. The release includes both a compiled `.tns` ZIP and a separate source ZIP. The compiled build is reported as verified on hardware.
 
-1. Open TNS Tool Portable, not the separate Ndless Web Compiler helper.
-2. Choose **Syntax Doctor**. From its green **+ File** menu, choose
-   **Open Ndless Project** (different from the titlebar's File → Exit).
-3. Import `NDgraph_v0.31_Windows_Build.zip` and click **Build TNS**.
-4. If compilation succeeds, save the resulting **NDgraph.tns** and transfer
-   *that compiled file* to your calculator with TI-Nspire CX II Connect.
-5. Launch with Ndless active. If compilation fails, keep the error log; do not
-   use a partially built `.tns`.
+## Download and install
 
-**Compatibility:** C99 + nSDL + Ndless `KEY_NSPIRE_CAT`. The project was checked
-with a host C compiler, standard test programs, and an SDL mock run. No files/firmware are deliberately
-modified by the app.
+### Compiled version (recommended)
 
-## v0.31 interface patch — Log + full-screen Help
+1. Download the [compiled v0.61 ZIP](https://github.com/user-attachments/files/35184116/NDgraphV0.61.zip).
+2. Extract the ZIP on your computer and locate the included `.tns` file.
+3. Make sure your TI-Nspire CX II CAS has a compatible version of [Ndless](https://github.com/ndless-nspire/Ndless) installed.
+4. Connect the calculator to your computer with a USB cable.
+5. Open [TI-Nspire CX II Connect](https://nspireconnect.ti.com/).
+6. Transfer the extracted `.tns` file to the calculator.
+7. Open NDgraph on the calculator.
 
-- The bottom status strip on Graph, Functions, History, and Settings is an
-  **event log**, not a list of keyboard shortcuts. It shows events such as
-  `Switched to imaginary mode`, `Functions tab opened`, `Slot 1 graphed`,
-  and parser errors. The **only** key hint permanently shown there is
-  **`H Help`**.
-- Press **H** while not editing an equation to open a **full-screen Help menu**
-  with the controls for all screens. Press **H again** to return to the exact
-  screen you were on. **Esc** also closes Help.
-- The exact credit text **`made by carlos 2026`** appears at the bottom of
-  the Help screen.
-- **Equation history has moved from H to R**, since H now opens Help.
-- While typing an expression, the letter **h** stays available for functions
-  like `sinh`, `cosh`, and `tanh`. Finish or cancel editing before opening Help.
-- Trace readouts and intersection coordinates appear as small overlays on the
-  graph; they do not overwrite the persistent bottom event log.
-- Previous graphing functionality from v0.3 remains unchanged.
+**You do not need TNS Tool Portable to install the compiled ZIP.** The ZIP already contains the calculator app.
 
-## Core design: dedicated full-screen FUNCTIONS tab
+### Build from source (optional)
 
-- **Physical Catalog / open-book key:** from graph → full-screen functions
-  list; press the **same key again** → graph. Also works from Settings/History.
-- Six graph slots in **each** of the two modes: **Imaginary** and **Real**.
-  Slots are blank on first launch, so you can enter an entire equation,
-  including `x=...`, `y=...`, or `z=...`.
-- Use **Up/Down** to select a slot, **Enter** to edit it, type the full
-  expression, and **Enter** again to parse and graph. You can also start
-  typing when a slot is selected. **Esc** cancels an unfinished edit.
-- **V** on the functions tab toggles a slot's visibility. **C** cycles its
-  color. **Delete** removes the selected slot when *not* editing.
-- Each slot preserves its expression while switching modes. Graphs overlay
-  simultaneously in different colors. Maximum six graphs per mode.
+Use this method only if you want to compile or modify NDgraph yourself.
 
-The **top-right light** reflects the *selected slot*: green for recognized
-single-valued functions (or numerically certified ones), dark for non-functions,
-invalid/empty slots, or uncertain relations. For example `y=x` is green;
-`x=2` is dark but still draws. `z=t*(1+i)` is green as a function of real `t`.
-The numerical implicit-relation test is not a formal mathematical proof.
+1. Download the [v0.61 source ZIP](https://github.com/user-attachments/files/35184126/NDgraph_v0.61_Windows_Build.zip).
+2. Extract the ZIP on your computer. Do not transfer the source ZIP directly to the calculator.
+3. Download and extract [TNS Tool Portable for Windows x64](https://github.com/acewalt/tns-tool-wasm/releases).
+4. Run `TNS Tool Portable.exe`.
+5. Open **Syntax Doctor** in the sidebar.
+6. Click the green **+ File** button inside Syntax Doctor.
+7. Select **Open Ndless Project**.
+8. Choose the extracted v0.61 source project and click **Build TNS**.
+9. If compilation succeeds, save the resulting `NDgraph.tns`.
+10. Transfer that compiled `.tns` file to your calculator with TI-Nspire CX II Connect.
 
-## Controls: graph screen
+**Important:** Download **TNS Tool Portable for Windows x64**, not the separate “Ndless Web Compiler” helper. The File menu at the top of the application may contain only **Exit**; the project importer is under **Syntax Doctor → + File → Open Ndless Project**.
 
-| Button | Action |
-| --- | --- |
-| Catalog (open book) | Open/close full-screen Functions tab |
-| Tab | Switch Real / Imaginary (each has its own six slots) |
-| T | Trace: selected curve/root; Up/Down selects a slot, Left/Right moves the trace |
-| F | Auto-fit visible graphs (sampled bounds) |
-| I | Toggle numerical intersections: the first two *visible real explicit* functions |
-| H | Toggle the full-screen Help screen (not while entering text) |
-| R | Open equation history (newest first, 12 entries per mode) |
-| S | Open full-screen Settings |
-| Up/Down (normal) | Zoom in/out |
-| Left/Right (normal) | Pan left/right |
-| PageUp/PageDown | Pan up/down (if the device maps them) |
-| Home | Recenter graph |
-| Esc | Exit native app |
+If TNS Tool cannot import the source ZIP, create a new ZIP containing the files inside the extracted project folder rather than the folder itself. The `.tnsproject.json` file must be at the top level of the ZIP.
 
-**Trace details:** For `y=f(x)`, Left/Right changes x and displays `(x,y)`.
-For `z=g(t)` or `x=x(t);y=y(t)`, Left/Right changes t. For polynomial roots,
-Left/Right chooses the root and displays real part, imaginary part, magnitude
-and argument. Implicit loci don't yet have a point-following trace engine.
+## What's new in v0.61
 
-**Intersections:** Red dots mark numerical crossings of the first two visible
-real **explicit** functions in the current window. This does not yet find
-intersections of implicit curves, near tangencies, or intersections outside the
-viewport. Coordinates for the first crossing appear at the bottom.
+- **Cartesian points:** Use `point(x,y)` to plot an ordinary Cartesian point.
+- **Intersection search:** `inter(a,b)` searches for intersections between graph slots `a` and `b`.
+- **Numbered searches:** Prefix a search with a number, as in `3inter(1,2)`.
+- **All detected intersections:** `ainter()` requests all detected intersections.
+- **Visible-window intersections:** `winter()` limits the search to the visible window.
+- **Combined searches:** A numbered visible-window request can be written as `3winter(1,2)`.
+- **More graph types:** Intersection searches support explicit, implicit, parametric, and complex-plane graphs.
+- **Intersection results:** Press **Tab** to display intersection results.
+- **Coordinate output:** Real and Imaginary modes provide coordinate and complex-number output.
 
-**Auto-fit:** Samples visible graphs to estimate a common viewport. It is
-reliable for finite roots and bounded parametric curves; sharp singularities,
-tiny implicit components, and discontinuities can lead to imperfect fitting.
+The v0.61 release also builds on NDgraph's calculus, complex arithmetic, and multiple-number-system features. Use the calculator's built-in Help for the full set of mode-specific commands and syntax.
 
-## Controls: Functions tab
+### Intersection limitations
 
-| Button | Action |
-| --- | --- |
-| Up/Down | Select slot |
-| Enter | Start editing the selected slot |
-| Type / Backspace | Edit expression (max 180 characters) |
-| Enter while editing | Compile/graph; errors stay in the editor |
-| Esc while editing | Cancel without overwriting stored expression |
-| V | Show/hide selected graph |
-| C | Cycle selected graph color |
-| Delete | Delete selected graph (while not editing) |
-| H | Toggle full-screen Help (when not editing) |
-| R | Full-screen history |
-| S | Full-screen settings |
-| Tab | Switch Real / Imaginary |
-| Catalog | Return to graph; discards unfinished edit |
+Intersection searches are numerical, so they may miss solutions. Infinite intersections cannot always be detected.
 
-**History screen:** Up/Down selects a past expression, Enter loads it into the
-selected Functions slot for editing. This is **session history only**, not
-saved to a calculator document or permanent storage.
+## Interface and controls
 
-**Settings screen:** Use Up/Down to select and Left/Right to change: grid,
-axes, radians/degrees, root guide lines, parameter range, and mode. Trigonometry
-is interpreted in degrees only for *real-valued* trig arguments when degrees
-are enabled; complex trig arguments always follow radian-based definitions.
-`asin`, `acos`, `atan` of real arguments return degrees in degree mode. Changing
-from radians to degrees adjusts the default t-range from ±2π to ±360.
-Settings are not saved across launches.
+- **Catalog / open-book key:** Open the full-screen Functions list from the graph. Press the same key again to return to the graph.
+- **H:** Open or close the full-screen Help menu when you are not editing an equation. The Help screen includes controls for the app.
+- **Tab:** Display intersection results in v0.61.
+- **R:** Open equation history.
+- **S:** Open Settings.
+- **T:** Trace a selected graph or root.
+- **F:** Auto-fit visible graphs.
+- **Esc:** Go back or exit, depending on the current screen.
+
+The bottom strip is an **event log**, not a list of keyboard shortcuts. It shows messages such as mode changes, opening the Functions tab, graphing a slot, and parser errors. The persistent shortcut shown there is **H Help**.
+
+### Graphs and slots
+
+NDgraph provides six graph slots. Use the Functions screen to select a slot, enter an expression, and show, hide, recolor, or delete a graph. The exact options shown depend on the current screen; use the built-in Help menu for the current key assignments.
+
+The function-status light indicates whether the selected relation is recognized as a single-valued function. A dark light does not necessarily mean the relation cannot be drawn; vertical lines and implicit curves, for example, can still be graphed.
+
+### Trace and view
+
+For an explicit real graph `y=f(x)`, tracing changes `x) and displays the corresponding `(x,y)` point. Parametric and complex graphs use their parameter for tracing. Polynomial root tracing selects a root and displays its real part, imaginary part, magnitude, and argument.
+
+Auto-fit estimates a common viewport from sampled graph values. Sharp singularities, tiny implicit components, and discontinuities can make the fitted view imperfect.
 
 ## Examples
 
-**Imaginary:**
+**Cartesian point:**
 
-- `z^4=1` — four isolated roots (the corners of a rotated square)
-- `z^2-2*z+2=0` — two complex roots
-- `z=t*(1+i)` — continuous diagonal line (real and imaginary parts equal)
-- `z=cos(t)+i*sin(t)` — unit circle for t in radian range
-- `re(z)=im(z)` — diagonal complex locus
-- `abs(z)=1` — unit circle, function light off
-- `z=sin(i)` — computed complex point
+`point(2,3)`
 
-**Real:**
+**Intersection searches:**
 
-- `y=x`, `y=x^2`, `f(x)=sin(x)` — explicit real functions
-- `x=2` — vertical line, function light off
-- `x^2+y^2=4` — implicit real circle
-- `x=cos(t);y=sin(t)` — real parametric unit circle
-- `x=y` — implicit diagonal line
+- `inter(1,2)` — search between graph slots 1 and 2
+- `3inter(1,2)` — numbered search between those slots
+- `ainter()` — all detected intersections
+- `winter()` — intersections in the visible window
+- `3winter(1,2)` — numbered visible-window search
 
-**Supported numeric operations:** `+`, `-`, `*`, `/`, `^`, parentheses; `sin`,
-`cos`, `tan`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `tanh`, `abs`, `log`,
-`ln`, `exp`, `sqrt`, `re`, `im`, `conj`, `arg`, `floor`, `ceil`; constants `pi`,
-`e`, `i`. `log` and `ln` both mean **natural logarithm**. Polynomial root
-solver still handles degree <= 10; general complex equations are not a
-full symbolic CAS. Trig functions in complex mode use principal values.
+**Real graph examples:**
+
+- `y=x`
+- `y=x^2`
+- `f(x)=sin(x)`
+- `x=2`
+- `x^2+y^2=4`
+- `x=cos(t);y=sin(t)`
+
+**Imaginary / complex-plane examples:**
+
+- `z^4=1`
+- `z^2-2*z+2=0`
+- `z=t*(1+i)`
+- `z=cos(t)+i*sin(t)`
+- `re(z)=im(z)`
+- `abs(z)=1`
+
+## Compatibility and release status
+
+- NDgraph requires a TI-Nspire CX II CAS with a compatible Ndless installation.
+- The v0.61 release notes state that the compiled `.tns` build was verified on hardware.
+- Compatibility and behavior may still vary across calculator OS and Ndless versions.
+- Intersection results are numerical approximations and may be incomplete.
+
+## Source-package note
+
+The v0.61 source ZIP linked above is a separate release attachment. The source files currently checked into the repository's `main` branch (and the `Release_6.1` tag) are an older source snapshot: for example, its C interface still has v0.31 labels and its Tab handler still switches modes. Do **not** use the repository's **Code → Download ZIP** archive as the v0.61 source. Use the separate v0.61 source ZIP linked in this document.
 
 ## Project files
 
-- `.tnsproject.json`: TNS Tool Portable project settings / four C sources
-- `ndgraph_ndless.c`: interface, physical Catalog key, graph rendering
-- `ndgraph_expr.c/.h`: expression parser, graph classification, angle setting
-- `ndgraph_features.c/.h`: history, real-curve samples, numeric intersections
+The repository source tree includes:
+
+- `.tnsproject.json`: TNS Tool Portable project settings
+- `ndgraph_ndless.c`: Ndless interface and graph rendering
+- `ndgraph_expr.c/.h`: expression parser and graph classification
+- `ndgraph_features.c/.h`: graph history and numeric intersection helpers
 - `complex_math.c/.h`: polynomial root solver
 - `Makefile`: optional official Ndless SDK build
-- `test_ndgraph.c`, `test_complex.c`, `test_features.c`, `test_angles.c`:
-  host-side math tests; `make test` runs these with a desktop C compiler.
+- `test_*.c`: host-side math tests run with `make test`
 
-## Current test status
-
-- Original expression/mode tests: **45 passed**
-- Added features/history/intersection tests: **13 passed**
-- Angle-mode tests: **7 passed**
-- Original polynomial examples: passed (see test log)
-- Graphical UI: passed a **host C99 syntax check** with substitute headers
-  and a simulated SDL input/render smoke test under AddressSanitizer/
-  UndefinedBehaviorSanitizer. A targeted v0.31 UI regression test confirmed
-  H toggles Help from all four screens, H remains typable in the editor,
-  Catalog navigation is preserved, and redrawing graphs does not erase the log.
-  These tests do **not** establish SDK compatibility.
-- **Unverified:** actual Windows ARM toolchain build, hardware input,
-  appearance/performance on a real TI-Nspire CX II CAS.
-
-When updating from v0.3, keep your older working `.tns` until the new
-v0.31 build has been verified on your calculator.
+For bug reports, include the calculator model, OS and Ndless versions, the expression that caused the issue, and the steps needed to reproduce it.
