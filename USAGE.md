@@ -76,7 +76,7 @@ The function-status light indicates whether the selected relation is recognized 
 
 ### Trace and view
 
-For an explicit real graph `y=f(x)`, tracing changes `x) and displays the corresponding `(x,y)` point. Parametric and complex graphs use their parameter for tracing. Polynomial root tracing selects a root and displays its real part, imaginary part, magnitude, and argument.
+For an explicit real graph `y=f(x)`, tracing changes `x` and displays the corresponding `(x,y)` point. Parametric and complex graphs use their parameter for tracing. Polynomial root tracing selects a root and displays its real part, imaginary part, magnitude, and argument.
 
 Auto-fit estimates a common viewport from sampled graph values. Sharp singularities, tiny implicit components, and discontinuities can make the fitted view imperfect.
 
