@@ -3,7 +3,7 @@
 **Real and complex-plane graphing for the TI-Nspire CX II CAS.**  
 Free and open source · MIT licensed · Made by Carlos (2026)
 
-> **Latest release: v0.61 (source-only).** It includes source code but no precompiled `.tns` download. To run v0.61 on your calculator, build it with TNS Tool Portable using Method 2 below. Older compiled `.tns` ZIPs for v0.1, v0.2, v0.31, and v0.41 remain available in Method 1. Calculator compatibility and stability may vary.
+> **Latest release: v0.61.** Both a compiled `.tns` ZIP and a source ZIP are available. Most users should download the compiled version and transfer the included `.tns` file; no compiling is required. The source ZIP is available for developers or anyone who wants to build or modify NDgraph. Calculator compatibility may vary; the v0.61 build has been verified on hardware.
 
 ## What can NDgraph do?
 
@@ -20,26 +20,24 @@ Press the calculator's **Catalog (open-book)** key to switch between the graph a
 
 ## Install on Windows
 
-### Option 1: Install an older compiled release
+### Option 1: Install a compiled release (recommended)
 
 1. Go to the [NDgraph Releases page](https://github.com/hello758934/NDgraph/releases).
-2. Download one of the older compiled ZIPs: [v0.1 (Complex)](https://github.com/user-attachments/files/35046338/Complex.zip), [v0.2](https://github.com/user-attachments/files/35046339/NDgraphV0.2.zip), [v0.31](https://github.com/user-attachments/files/35046341/NDgraphV0.31.zip), or [v0.41](https://github.com/user-attachments/files/35046496/NDgraphV0.41.zip). These are older releases; v0.61 is source-only.
+2. Download a compiled ZIP. The latest version is [v0.61 (recommended)](https://github.com/user-attachments/files/35184116/NDgraphV0.61.zip). Older versions are also available: [v0.1 (Complex)](https://github.com/user-attachments/files/35046338/Complex.zip), [v0.2](https://github.com/user-attachments/files/35046339/NDgraphV0.2.zip), [v0.31](https://github.com/user-attachments/files/35046341/NDgraphV0.31.zip), or [v0.41](https://github.com/user-attachments/files/35046496/NDgraphV0.41.zip).
 3. Extract the ZIP on your computer and locate the included `.tns` file.
 4. Connect your TI-Nspire CX II CAS using USB.
 5. Open [TI-Nspire CX II Connect](https://nspireconnect.ti.com/).
 6. Transfer the extracted `.tns` file to your calculator.
 7. Open NDgraph with a compatible version of Ndless installed.
 
-**No compiler or TNS Tool required for these older compiled releases!**
+**No compiler or TNS Tool required!** The compiled ZIP already contains the calculator app.
 
-**Note:** These older versions have compiled `.tns` ZIP downloads. The latest release, v0.61, does not include a compiled `.tns` file.
+**Note:** v0.61 includes both the compiled app and the source code. The source ZIP is optional unless you want to compile or modify the project yourself.
 
 
-## Method 2: Build v0.61 from Source
+## Method 2: Build v0.61 from Source (Optional)
 
-> **Note:** v0.61 is distributed as source code only, so you must use this method to build it. If you prefer not to compile, use one of the older compiled releases in Method 1.
->
-> This method is also for developers, contributors, or anyone who wants to compile or modify NDgraph themselves.
+> **Note:** This method is optional. The compiled v0.61 ZIP in Method 1 is ready to transfer to your calculator. Use this method only if you want to build NDgraph from source or modify the project.
 
 
 ### 1. What you'll need
@@ -57,8 +55,8 @@ Press the calculator's **Catalog (open-book)** key to switch between the graph a
 
 ### 2. Download the source
 
-1. Open the [latest NDgraph release](https://github.com/hello758934/NDgraph/releases/latest) (v0.61).
-2. Download the **Source code (zip)** archive.
+1. Open the [v0.61 release](https://github.com/hello758934/NDgraph/releases/tag/Release_6.1).
+2. Download the [v0.61 source ZIP](https://github.com/user-attachments/files/35184126/NDgraph_v0.61_Windows_Build.zip).
 3. Save and extract the ZIP on your computer. Do not transfer the source ZIP directly to your calculator.
 
 If TNS Tool cannot import the source ZIP, create a new ZIP containing the files inside the extracted `NDgraph-*` folder (not the folder itself).
@@ -124,13 +122,13 @@ See [USAGE.md](USAGE.md) for more controls, examples, and limitations.
 | File menu only shows Exit | Use Syntax Doctor → green + File. |
 | ZIP file is rejected | Choose Open Ndless Project instead of the regular file picker. |
 | Compilation fails | Save the error log and [report the issue](https://github.com/hello758934/NDgraph/issues). |
-| Only have a ZIP | Older compiled release ZIPs contain a `.tns` file. The v0.61 source ZIP must be compiled before transferring it. |
+| Only have a ZIP | The compiled v0.61 ZIP contains a `.tns` file you can transfer directly. The separate source ZIP must be compiled before transferring it. |
 
 ## About this project
 
 **License:** [MIT License](LICENSE)
 
-**Status:** Experimental. The latest release (v0.61) is source-only; compiled `.tns` ZIPs remain available for older versions v0.1, v0.2, v0.31, and v0.41. Desktop mathematical tests have passed, but compatibility and behavior on every calculator setup have not been independently verified. Some graphing and function-detection results are numerical approximations.
+**Status:** Experimental. The latest release (v0.61) includes both a compiled `.tns` ZIP and a source ZIP. The compiled v0.61 build has been verified on hardware, but compatibility on every calculator OS/setup has not been independently verified. Older compiled downloads for v0.1, v0.2, v0.31, and v0.41 remain available. Some graphing and function-detection results are numerical approximations.
 
 **Third-party software:** See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for Ndless and nSDL licensing information.
 
